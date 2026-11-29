@@ -112,45 +112,7 @@
   min-width: 0;
 }
 
-.chartCanvas :global(.recharts-cartesian-grid line) {
-  stroke: var(--vqb-divider);
-}
 
-.chartCanvas :global(.recharts-cartesian-axis-line),
-.chartCanvas :global(.recharts-cartesian-axis-tick-line) {
-  stroke: var(--vqb-border);
-}
-
-.chartCanvas :global(.recharts-cartesian-axis-tick-value),
-.chartCanvas :global(.recharts-legend-item-text) {
-  fill: var(--vqb-text-muted);
-  color: var(--vqb-text-muted);
-  font-family: var(--vqb-font-sans);
-  font-size: 0.75rem;
-}
-
-.chartCanvas :global(.recharts-tooltip-wrapper .recharts-default-tooltip) {
-  background-color: var(--vqb-surface-card) !important;
-  border: 1px solid var(--vqb-border) !important;
-  border-radius: var(--vqb-radius-sm);
-  box-shadow: var(--vqb-shadow-sm);
-}
-
-.chartCanvas :global(path[fill="#8884d8"]) {
-  fill: var(--vqb-primary) !important;
-}
-
-.chartCanvas :global(path[fill="#82ca9d"]) {
-  fill: var(--vqb-success) !important;
-}
-
-.chartCanvas :global(path[fill="#8dd1e1"]) {
-  fill: var(--vqb-info) !important;
-}
-
-.chartCanvas :global(path[fill="#ff8042"]) {
-  fill: var(--vqb-warning) !important;
-}
 
 .emptyState {
   display: flex;

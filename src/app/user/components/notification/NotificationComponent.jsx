@@ -3,7 +3,7 @@ import { formatDistanceToNow, parseISO } from "date-fns";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-import "bootstrap/dist/css/bootstrap.min.css";
+
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import { useMarkAsReadMutation } from "./mutations";

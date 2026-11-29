@@ -6,7 +6,7 @@
   box-shadow: var(--vqb-shadow-sm);
 }
 
-.header :global(.container-xxl) {
+.navContainer {
   display: flex;
   min-height: var(--vqb-nav-height);
   align-items: center;
@@ -61,16 +61,12 @@
   font-size: 1.3rem;
 }
 
-.header :global(.navbar-collapse) {
-  justify-content: flex-end;
-}
-
-.header :global(.navbar-nav) {
+.navList {
   align-items: center;
   gap: 0.25rem;
 }
 
-.header :global(.navbar-nav .nav-link) {
+.navLink {
   display: flex;
   min-height: 2.5rem;
   align-items: center;
@@ -84,14 +80,14 @@
     background-color var(--vqb-transition-fast);
 }
 
-.header :global(.navbar-nav .nav-link:hover),
-.header :global(.navbar-nav .nav-link:focus-visible) {
+.navLink:hover,
+.navLink:focus-visible {
   color: var(--vqb-nav-link-hover) !important;
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.header :global(.navbar-nav .nav-link i),
-.header :global(.navbar-nav .nav-link .bi) {
+.navLink i,
+.navLink .bi {
   color: inherit;
 }
 
@@ -100,15 +96,17 @@
   padding: 0.35rem 0.5rem !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: var(--vqb-radius-sm) !important;
+  font-size: 1rem ;
 }
 
 .navToggler:focus {
   box-shadow: 0 0 0 3px rgba(147, 180, 245, 0.3) !important;
 }
 
-.navToggler :global(.navbar-toggler-icon) {
+.navTogglerIcon {
   opacity: 0.82;
 }
+
 
 .notificationDot {
   position: absolute;
@@ -134,7 +132,7 @@
 }
 
 @media (max-width: 991.98px) {
-  .header :global(.navbar-collapse) {
+  .collapsePanel {
     position: absolute;
     top: 100%;
     right: 0;
@@ -145,17 +143,17 @@
     box-shadow: var(--vqb-shadow-md);
   }
 
-  .header :global(.navbar-nav) {
+  .navList {
     align-items: stretch;
   }
 
-  .header :global(.navbar-nav .nav-link) {
+  .navLink {
     min-height: 2.75rem;
   }
 }
 
 @media (max-width: 380px) {
-  .header :global(.container-xxl) {
+  .navContainer {
     gap: 0.45rem;
   }
 

@@ -1,4 +1,5 @@
 "use client";
+import chartStyles from "@/app/css/ChartTheme.module.css";
 import { useState } from "react";
 import {
   BarChart,
@@ -120,7 +121,7 @@ export const PerformanceComponent = () => {
             <i className="bi bi-journal-check" aria-hidden="true"></i>
             Exams taken per subject
           </h2>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && paginatedSubjects && paginatedSubjects.length > 0 ? (
               <BarChartComponent data={paginatedSubjects} />
             ) : (
@@ -157,7 +158,7 @@ export const PerformanceComponent = () => {
             <i className="bi bi-pie-chart" aria-hidden="true"></i>
             Practice questions: correct vs. incorrect
           </h2>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && performanceData.practiceQuestionStats.length > 0 ? (
               <PieChartComponent
                 data={performanceData.practiceQuestionStats}
@@ -173,7 +174,7 @@ export const PerformanceComponent = () => {
             <i className="bi bi-bar-chart-line" aria-hidden="true"></i>
             Exam performance by subject
           </h2>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && paginatedPerformance.length > 0 ? (
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={paginatedPerformance}>
@@ -183,12 +184,12 @@ export const PerformanceComponent = () => {
                   <Legend />
                   <Bar
                     dataKey="correctAnswers"
-                    fill="#82ca9d"
+                    fill="var(--vqb-success)"
                     name="Correct Answers"
                   />
                   <Bar
                     dataKey="incorrectAnswers"
-                    fill="#ff8042"
+                    fill="var(--vqb-warning)"
                     name="Incorrect Answers"
                   />
                 </BarChart>
@@ -231,7 +232,7 @@ export const PerformanceComponent = () => {
             <i className="bi bi-trophy" aria-hidden="true"></i>
             Overall scores: average, highest, lowest
           </h2>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && performanceData.overallScores.length > 0 ? (
               <BarChartComponent data={performanceData.overallScores} />
             ) : (

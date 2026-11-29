@@ -1,8 +1,8 @@
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import "./globals.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import "react-toastify/dist/ReactToastify.css";
+import "./globals.css";
 import ReactQueryProvider from "./components/ReactQueryProvider";
 import RoleProvider from "./components/RoleProvider";
 import { getAuth } from "./server-auth";

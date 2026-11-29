@@ -88,7 +88,7 @@ export default function ExamSessionPage() {
         },
       );
       const data = await response.json();
-      console.log("exam Data", data);
+    
       if (response.status === 401) {
         router.push("/account/Login"); // Redirect to login if not authenticated
         return;

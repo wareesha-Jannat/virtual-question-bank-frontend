@@ -73,11 +73,13 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (examDetails.duration > MAX_DURATION) {
+    const questions = Number(examDetails.totalQuestions);
+    const duration = Number(examDetails.duration);
+    if (duration > MAX_DURATION) {
       setErrorMessage(`Please enter a duration ≤ ${MAX_DURATION} minutes.`);
       return;
     }
-    if (examDetails.totalQuestions > maxQuestions) {
+    if (questions > maxQuestions) {
       setErrorMessage(`Please enter ≤ ${maxQuestions} questions.`);
       return;
     }
@@ -85,6 +87,15 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
       setErrorMessage("Please select at least one topic.");
       return;
     }
+    if (questions <= 0) {
+      setErrorMessage("Please enter number of questions.");
+      return;
+    }
+    if (duration <= 0) {
+      setErrorMessage("Please enter duration of exam.");
+      return;
+    }
+    setErrorMessage("");
     handleStartExam(examDetails);
     handleClose();
   };
@@ -98,9 +109,13 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
   if (!show) return null;
 
   return (
-    <div className={styles.backdrop} role="dialog" aria-modal="true" aria-labelledby="examDialogTitle">
+    <div
+      className={styles.backdrop}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="examDialogTitle"
+    >
       <div className={styles.dialog}>
-
         {/* ── Header ───────────────────────────────────────────── */}
         <div className={styles.dialogHeader}>
           <h5 className={styles.dialogTitle} id="examDialogTitle">
@@ -119,7 +134,6 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
         {/* ── Body ─────────────────────────────────────────────── */}
         <div className={styles.dialogBody}>
           <form onSubmit={handleSubmit} id="examForm" noValidate>
-
             {/* Subject (read-only) */}
             <div className={styles.fieldGroup}>
               <label className={styles.fieldLabel} htmlFor="subject">
@@ -139,9 +153,7 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
             <div className={styles.fieldGroup}>
               <label className={styles.fieldLabel}>
                 Select Topics
-                <span className={styles.fieldHint}>
-                  {" "}— choose one or more
-                </span>
+                <span className={styles.fieldHint}> — choose one or more</span>
               </label>
               <div className={styles.topicGrid}>
                 {topicList.map((topic) => (
@@ -154,7 +166,9 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
                         : styles.topicPill
                     }
                     onClick={() => handleTopicToggle(topic._id)}
-                    aria-pressed={examDetails.selectedTopics.includes(topic._id)}
+                    aria-pressed={examDetails.selectedTopics.includes(
+                      topic._id,
+                    )}
                   >
                     {topic.name}
                   </button>
@@ -167,7 +181,10 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
               <div className={styles.fieldGroup}>
                 <label className={styles.fieldLabel} htmlFor="duration">
                   Duration
-                  <span className={styles.fieldHint}> (max {MAX_DURATION} min)</span>
+                  <span className={styles.fieldHint}>
+                    {" "}
+                    (max {MAX_DURATION} min)
+                  </span>
                 </label>
                 <input
                   type="number"
@@ -187,7 +204,10 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
               <div className={styles.fieldGroup}>
                 <label className={styles.fieldLabel} htmlFor="totalQuestions">
                   Questions
-                  <span className={styles.fieldHint}> (max {maxQuestions})</span>
+                  <span className={styles.fieldHint}>
+                    {" "}
+                    (max {maxQuestions})
+                  </span>
                 </label>
                 <input
                   type="number"
@@ -245,7 +265,10 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
             {/* Validation error */}
             {errorMessage && (
               <div className={styles.errorMsg}>
-                <i className="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                <i
+                  className="bi bi-exclamation-circle-fill"
+                  aria-hidden="true"
+                ></i>
                 {errorMessage}
               </div>
             )}
@@ -254,11 +277,7 @@ export const ExamDialog = ({ show, handleClose, subId }) => {
 
         {/* ── Footer with Start Exam button ────────────────────── */}
         <div className={styles.dialogFooter}>
-          <button
-            type="submit"
-            form="examForm"
-            className={styles.btnStartExam}
-          >
+          <button type="submit" form="examForm" className={styles.btnStartExam}>
             <i className="bi bi-rocket-takeoff-fill" aria-hidden="true"></i>
             Start Exam
           </button>

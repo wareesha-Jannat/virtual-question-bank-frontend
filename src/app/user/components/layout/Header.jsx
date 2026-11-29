@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./Header.module.css";
 import { useEffect } from "react";
 
-import "bootstrap-icons/font/bootstrap-icons.css";
+
 import { useRole } from "@/app/components/RoleProvider";
 import { useUnreadNot } from "@/app/hooks/useUnreadNot";
 import { useRouter } from "next/navigation";
@@ -38,7 +38,7 @@ export const Header = ({ toggleSidebar }) => {
         className={` ${styles.header} navbar navbar-expand-lg navbar-dark fixed-top `}
         aria-label="Main navigation"
       >
-        <div className="container-xxl">
+        <div className={`container-xxl ${styles.navContainer}`}>
           <button
             type="button"
             className={styles.sidebarToggle}
@@ -60,12 +60,12 @@ export const Header = ({ toggleSidebar }) => {
             aria-expanded="false"
             aria-label="Toggle navigation"
           >
-            <span className="navbar-toggler-icon"></span>
+            <span className={`navbar-toggler-icon ${styles.navTogglerIcon}`}></span>
           </button>
-          <div className="collapse navbar-collapse" id="navbarNav">
-            <ul className="navbar-nav ms-auto">
+          <div className={`collapse navbar-collapse ${styles.collapsePanel}`} id="navbarNav">
+            <ul className={`navbar-nav ms-auto ${styles.navList}`}>
               <li className="nav-item">
-                <Link href="/question" className="nav-link ">
+                <Link href="/question" className={`nav-link ${styles.navLink}`}>
                   <i className="bi bi-question-circle-fill fs-5 me-1"></i>
                   <span>Questions</span>
                 </Link>
@@ -77,7 +77,7 @@ export const Header = ({ toggleSidebar }) => {
                       ? "/user/admin/adminNotification"
                       : "/user/student/studentNotification"
                   }
-                  className="nav-link"
+                  className={`nav-link ${styles.navLink}`}
                 >
                   <span className="d-flex align-items-center justify-content-start">
                     <div className="position-relative">
@@ -101,7 +101,7 @@ export const Header = ({ toggleSidebar }) => {
                       ? "/user/admin/adminProfile"
                       : "/user/student/studentProfile"
                   }
-                  className="nav-link d-flex align-items-center"
+                  className={`nav-link d-flex align-items-center ${styles.navLink}`}
                 >
                   <i className="bi bi-person-circle fs-5 me-1"></i>
                   <span>Profile</span>

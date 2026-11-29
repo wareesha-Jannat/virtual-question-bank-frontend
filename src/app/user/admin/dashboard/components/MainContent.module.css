@@ -143,7 +143,7 @@
   box-shadow: var(--vqb-shadow-xs);
 }
 
-.chartPanel :global(h3) {
+.chartPanel h3 {
   margin: 0 0 0.8rem;
   color: var(--vqb-text-primary);
   font-size: 1rem;
@@ -151,46 +151,7 @@
   letter-spacing: 0;
 }
 
-.chartPanel :global(.recharts-cartesian-grid line) {
-  stroke: var(--vqb-divider);
-}
 
-.chartPanel :global(.recharts-cartesian-axis-line),
-.chartPanel :global(.recharts-cartesian-axis-tick-line) {
-  stroke: var(--vqb-border);
-}
-
-.chartPanel :global(.recharts-cartesian-axis-tick-value),
-.chartPanel :global(.recharts-legend-item-text) {
-  fill: var(--vqb-text-muted);
-  color: var(--vqb-text-muted);
-  font-family: var(--vqb-font-sans);
-  font-size: 0.75rem;
-}
-
-.chartPanel :global(.recharts-line-curve) {
-  stroke: var(--vqb-primary);
-}
-
-.chartPanel :global(.recharts-line-dot) {
-  fill: var(--vqb-primary);
-  stroke: var(--vqb-white);
-}
-
-.chartPanel :global(path[fill="#36A2EB"]) {
-  fill: var(--vqb-primary) !important;
-}
-
-.chartPanel :global(path[fill="#FF6384"]) {
-  fill: var(--vqb-accent) !important;
-}
-
-.chartPanel :global(.recharts-tooltip-wrapper .recharts-default-tooltip) {
-  background-color: var(--vqb-surface-card) !important;
-  border: 1px solid var(--vqb-border) !important;
-  border-radius: var(--vqb-radius-sm);
-  box-shadow: var(--vqb-shadow-sm);
-}
 
 .activityCard {
   padding-bottom: 0.75rem;

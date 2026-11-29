@@ -18,7 +18,7 @@
 }
 
 /* ─── Brand / Logo ──────────────────────────────────────────── */
-.customNavbar h1 {
+.brand {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -34,14 +34,14 @@
   flex-shrink: 0;
 }
 
-.customNavbar h1 i {
+.brand i {
   font-size: 1.4rem;
   color: var(--vqb-primary-muted);
   flex-shrink: 0;
 }
 
 /* ─── Nav Links ─────────────────────────────────────────────── */
-.customNavbar a.nav-link {
+.navLink {
   color: var(--vqb-nav-link) !important;
   font-size: 0.875rem;
   font-weight: 500;
@@ -53,8 +53,8 @@
   letter-spacing: 0.01em;
 }
 
-.customNavbar a.nav-link:hover,
-.customNavbar a.nav-link:focus-visible {
+.navLink:hover,
+.navLink:focus-visible {
   color: var(--vqb-nav-link-hover) !important;
   background-color: rgba(255, 255, 255, 0.08);
 }
@@ -116,18 +116,18 @@
 }
 
 /* ─── Toggler button override ───────────────────────────────── */
-.customNavbar .navbar-toggler {
+.navToggler {
   border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: var(--vqb-radius-sm) !important;
   padding: 0.35rem 0.55rem !important;
 }
 
-.customNavbar .navbar-toggler:focus {
+.navToggler:focus {
   box-shadow: none !important;
   border-color: rgba(255, 255, 255, 0.6) !important;
 }
 
-.customNavbar .navbar-toggler-icon {
+.navTogglerIcon {
   width: 1.1em;
   height: 1.1em;
 }
@@ -141,6 +141,15 @@
 
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 991.98px) {
+  .mobilePanel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    box-shadow: var(--vqb-shadow-md);
+  }
+
   .authButtons {
     flex-direction: row;
     flex-wrap: wrap;

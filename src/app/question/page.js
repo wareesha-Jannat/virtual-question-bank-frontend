@@ -44,7 +44,7 @@ export default function QuestionsPage() {
         isLoading={isLoading}
         onSubjectSelect={handleSubjectSelect}
       />
-      <div className="custom-container">
+      <div>
         <div className=" container-xxl ">
           {/* Sidebar component for displaying topics based on the selected subject */}
           <Sidebar

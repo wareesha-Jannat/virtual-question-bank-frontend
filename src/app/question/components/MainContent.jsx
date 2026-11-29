@@ -8,6 +8,7 @@ import { PracticeComponent } from "./PracticeComponent";
 import { useRole } from "@/app/components/RoleProvider";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useDebounce } from "@/app/hooks/useDebounce";
+import { useTopics } from "@/app/hooks/useTopics";
 import Loader from "@/app/components/Loader";
 
 /* ─── Difficulty badge helper ─────────────────────────────────── */
@@ -36,14 +37,13 @@ export const MainContent = ({ isOpen, subjectId, topicId }) => {
   const debouncedSearch = useDebounce(searchTerm);
   const { role } = useRole();
 
+
   // ── Infinite query for questions ──────────────────────────────
   const {
     data,
     isFetchingNextPage,
     hasNextPage,
-    isFetching,
     isLoading,
-    status,
     fetchNextPage,
   } = useInfiniteQuery({
     queryKey: ["questionsPage", debouncedSearch, difficulty, subjectId, topicId],
@@ -184,7 +184,7 @@ export const MainContent = ({ isOpen, subjectId, topicId }) => {
 
       {/* ── Questions List ─────────────────────────────────────── */}
       <div>
-        {isLoading || !subjectId || !topicId ? (
+        { isLoading ? (
           <div className="d-flex justify-content-center py-5">
             <Loader height={40} width={40} size={40} />
           </div>
@@ -205,8 +205,8 @@ export const MainContent = ({ isOpen, subjectId, topicId }) => {
                     {question.questionText}
                   </h6>
                   <div className="d-flex flex-column align-items-end gap-1">
-                    {question.difficulty && (
-                      <DifficultyBadge difficulty={question.difficulty} />
+                    {question.difficultyLevel && (
+                      <DifficultyBadge difficulty={question.difficultyLevel} />
                     )}
                     <span className={styles.badgeType}>
                       {question.questionType}
@@ -298,12 +298,10 @@ export const MainContent = ({ isOpen, subjectId, topicId }) => {
         ) : (
           <div className={styles.noQuestionsMessage}>
             <i className="bi bi-inbox" aria-hidden="true"></i>
-            <p className="mb-0 fw-semibold">No questions available</p>
-            <p className="small">
-              {debouncedSearch || difficulty
-                ? "Try adjusting your filters."
-                : "Select a subject and topic to view questions."}
+            <p className="mb-0 fw-semibold">
+            No questions available
             </p>
+            
           </div>
         )}
       </div>

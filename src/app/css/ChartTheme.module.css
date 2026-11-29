@@ -1,0 +1,28 @@
+/* ═══════════════════════════════════════════════════════════
+   ChartTheme.module.css — Shared Recharts Design Tokens
+   Centralized styling for Recharts SVG elements and tooltips.
+   ═══════════════════════════════════════════════════════════ */
+
+.chartContainer :global(.recharts-cartesian-grid line) {
+  stroke: var(--vqb-divider);
+}
+
+.chartContainer :global(.recharts-cartesian-axis-line),
+.chartContainer :global(.recharts-cartesian-axis-tick-line) {
+  stroke: var(--vqb-border);
+}
+
+.chartContainer :global(.recharts-cartesian-axis-tick-value),
+.chartContainer :global(.recharts-legend-item-text) {
+  fill: var(--vqb-text-muted);
+  color: var(--vqb-text-muted);
+  font-family: var(--vqb-font-sans);
+  font-size: 0.75rem;
+}
+
+.chartContainer :global(.recharts-tooltip-wrapper .recharts-default-tooltip) {
+  background-color: var(--vqb-surface-card);
+  border: 1px solid var(--vqb-border);
+  border-radius: var(--vqb-radius-sm);
+  box-shadow: var(--vqb-shadow-sm);
+}

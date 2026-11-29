@@ -1,8 +1,8 @@
 import Link from "next/link";
-import styles from "./Sidebar.module.css";
+import styles from "@/app/user/components/layout/Sidebar.module.css";
 import { toast } from "react-toastify";
 import { useRouter, usePathname } from "next/navigation"; // Import usePathname
-import "bootstrap-icons/font/bootstrap-icons.css";
+
 import { useRole } from "@/app/components/RoleProvider";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -83,7 +83,7 @@ export const Sidebar = ({ isOpen }) => {
         <li>
           <button
             onClick={handleLogout}
-            className="btn text-white fw-bold text-start w-100"
+            className={`w-100 text-start d-flex align-items-center ${styles.logoutBtn}`}
           >
             <i className="bi bi-box-arrow-right fs-5 me-2"></i> Logout
           </button>

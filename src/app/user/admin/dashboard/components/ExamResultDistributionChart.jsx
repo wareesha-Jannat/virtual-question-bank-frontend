@@ -3,7 +3,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recha
 
 const ExamResultDistributionChart = ({ data }) => {
   // Define colors for the pie chart
-  const COLORS = ['#36A2EB', '#FF6384'];
+  const COLORS = ['var(--vqb-primary)', 'var(--vqb-accent)'];
   // Default data if no data is passed as a prop or if data is empty
   const defaultData = [
     { name: 'Passed', value: 70 },
@@ -31,7 +31,7 @@ const ExamResultDistributionChart = ({ data }) => {
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip contentStyle={{ backgroundColor: 'antiquewhite' }} />
+          <Tooltip />
         </PieChart>
       </ResponsiveContainer>
     </div>

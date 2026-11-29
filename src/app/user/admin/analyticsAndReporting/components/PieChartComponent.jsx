@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-export const PieChartComponent = ({data})=>{
+export const PieChartComponent = ({ data, colors = ["var(--vqb-primary)", "var(--vqb-info)"] }) => {
 
     return(
 <ResponsiveContainer width="100%" height={300}>
@@ -11,11 +11,11 @@ export const PieChartComponent = ({data})=>{
               cx="50%"
               cy="50%"
               outerRadius={100}
-              fill="#82ca9d"
+              fill="var(--vqb-primary)"
               label
             >
               {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={['#8884d8', '#8dd1e1'][index % 2]} />
+                <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
               ))}
             </Pie>
             <Tooltip />

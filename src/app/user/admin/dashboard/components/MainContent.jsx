@@ -1,4 +1,5 @@
 "use client";
+import chartStyles from "@/app/css/ChartTheme.module.css";
 
 import ExamResultDistributionChart from "./ExamResultDistributionChart.jsx";
 import styles from "./MainContent.module.css";
@@ -128,10 +129,10 @@ export function MainContent() {
       </section>
 
       <section className={styles.chartsRow} aria-label="Dashboard analytics">
-        <article className={styles.chartPanel}>
+        <article className={`${styles.chartPanel} ${chartStyles.chartContainer}`}>
           <UserActivityChart data={dashboardData?.userActivityData} />
         </article>
-        <article className={styles.chartPanel}>
+        <article className={`${styles.chartPanel} ${chartStyles.chartContainer}`}>
           <ExamResultDistributionChart data={dashboardData?.examChartData} />
         </article>
       </section>

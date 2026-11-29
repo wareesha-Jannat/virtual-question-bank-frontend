@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-export const BarChartComponent = ({data})=>{
+export const BarChartComponent = ({ data, fill = "var(--vqb-primary)" }) => {
   const defaultData = [
     { label: "Category A", value: 0 },
     { label: "Category B", value: 0 },
@@ -17,7 +17,7 @@ export const BarChartComponent = ({data})=>{
             <YAxis />
             <Tooltip />
             <Legend />
-            <Bar dataKey="value" fill="#8884d8" />
+            <Bar dataKey="value" fill={fill} />
           </BarChart>
         </ResponsiveContainer>
     )

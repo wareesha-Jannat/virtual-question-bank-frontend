@@ -41,7 +41,7 @@ export const Sidebar = ({ isOpen, subjectId, onTopicSelect }) => {
 
       {/* ── Topic list ─────────────────────────────────────── */}
       <ul className={styles.topicList}>
-        {isLoading || !subjectId ? (
+        {isLoading ? (
           <div className={styles.loadingWrap}>
             <Loader height={28} width={28} size={28} color="#93b4f5" />
           </div>
@@ -63,9 +63,7 @@ export const Sidebar = ({ isOpen, subjectId, onTopicSelect }) => {
           <li className={styles.noTopics}>No topics available</li>
         )}
 
-        {error && (
-          <li className={styles.noTopics}>Error loading topics</li>
-        )}
+        {error && <li className={styles.noTopics}>Error loading topics</li>}
       </ul>
     </aside>
   );

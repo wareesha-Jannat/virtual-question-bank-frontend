@@ -24,12 +24,6 @@ export const ResultComponent = ({
 
   const topicNames = Array.isArray(result?.examSessionId?.topicNames)
     ? result.examSessionId.topicNames
-    : Array.isArray(result?.examSessionId?.topicList)
-    ? result.examSessionId.topicList
-        .map((topic) =>
-          topic && typeof topic === "object" ? topic.name : "",
-        )
-        .filter(Boolean)
     : [];
 
   // Show a loading message if result data hasn't loaded yet
@@ -68,9 +62,7 @@ export const ResultComponent = ({
 
                 <span
                   className={`${styles.passBadge} ${
-                    result?.isPass
-                      ? styles.passBadgePass
-                      : styles.passBadgeFail
+                    result?.isPass ? styles.passBadgePass : styles.passBadgeFail
                   }`}
                 >
                   {result?.isPass ? (
@@ -89,9 +81,7 @@ export const ResultComponent = ({
               <div className={styles.statsGrid}>
                 <div className={styles.statItem}>
                   <span className={styles.statKey}>Student</span>
-                  <span className={styles.statVal}>
-                    {result?.userId?.name}
-                  </span>
+                  <span className={styles.statVal}>{result?.userId?.name}</span>
                 </div>
                 <div className={styles.statItem}>
                   <span className={styles.statKey}>Score</span>

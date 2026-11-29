@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { format, isValid } from "date-fns";
-import "bootstrap-icons/font/bootstrap-icons.css";
+
 import styles from "./DetailResultComponent.module.css";
 
 // DetailResultComponent: Displays a detailed analysis of each question in an exam result.
@@ -31,7 +31,7 @@ export const DetailResultComponent = ({
   // Derived summary counts
   const correctCount = exam.questions.filter((q) => q.isCorrect).length;
   const incorrectCount = exam.questions.filter(
-    (q) => !q.isCorrect && q.userAnswer
+    (q) => !q.isCorrect && q.userAnswer,
   ).length;
   const unansweredCount = exam.questions.filter((q) => !q.userAnswer).length;
 
@@ -115,39 +115,35 @@ export const DetailResultComponent = ({
                 isUnanswered
                   ? styles.qCardUnanswered
                   : q.isCorrect
-                  ? styles.qCardCorrect
-                  : styles.qCardIncorrect
+                    ? styles.qCardCorrect
+                    : styles.qCardIncorrect
               }`;
 
               const badgeClass = isUnanswered
                 ? styles.qCorrectBadgeUnanswered
                 : q.isCorrect
-                ? styles.qCorrectBadgeTrue
-                : styles.qCorrectBadgeFalse;
+                  ? styles.qCorrectBadgeTrue
+                  : styles.qCorrectBadgeFalse;
 
               const badgeLabel = isUnanswered
                 ? "Unanswered"
                 : q.isCorrect
-                ? "Correct"
-                : "Incorrect";
+                  ? "Correct"
+                  : "Incorrect";
 
               const badgeIcon = isUnanswered
                 ? "bi-dash-circle"
                 : q.isCorrect
-                ? "bi-check-circle-fill"
-                : "bi-x-circle-fill";
+                  ? "bi-check-circle-fill"
+                  : "bi-x-circle-fill";
 
               return (
                 <div key={q._id} className={qCardClass}>
                   <div className={styles.qCardBody}>
                     {/* Question header */}
                     <div className={styles.qHeaderRow}>
-                      <span className={styles.qNum}>
-                        Question {index + 1}
-                      </span>
-                      <span
-                        className={`${styles.qCorrectBadge} ${badgeClass}`}
-                      >
+                      <span className={styles.qNum}>Question {index + 1}</span>
+                      <span className={`${styles.qCorrectBadge} ${badgeClass}`}>
                         <i className={`bi ${badgeIcon}`}></i> {badgeLabel}
                       </span>
                     </div>
@@ -164,10 +160,8 @@ export const DetailResultComponent = ({
                             : null; // Set to null if undefined
                           const isCorrectAnswer =
                             option.trim() === q.correctAnswer.trim(); // Check if the current option is correct Answer
-                          const isUserOption =
-                            isUserAnswer === option.trim(); // Check if the option is the user's answer
-                          const isAnswerCorrect =
-                            isUserOption && q.isCorrect; // Check if the user's answer is correct
+                          const isUserOption = isUserAnswer === option.trim(); // Check if the option is the user's answer
+                          const isAnswerCorrect = isUserOption && q.isCorrect; // Check if the user's answer is correct
 
                           // Determine row style
                           let rowClass = styles.optionNeutral;

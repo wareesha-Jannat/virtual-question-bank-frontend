@@ -122,11 +122,11 @@ export const ExamComponent = ({ examSession, onSubmitExam }) => {
   const currentQuestion = examSession.questions[currentQuestionIndex];
 
   // Timer class based on remaining time
-  const totalSeconds = examSession.duration * 60;
+
   const timerClass =
-    timeRemaining < 60
+    timeRemaining < 30
       ? styles.timerDanger
-      : timeRemaining < 300
+      : timeRemaining < 100
       ? styles.timerWarning
       : styles.timerNormal;
 
@@ -252,7 +252,7 @@ export const ExamComponent = ({ examSession, onSubmitExam }) => {
                   return (
                     <label
                       key={index}
-                      className={`${styles.optionLabel}${isSelected ? " " + styles.optionSelected : ""}`}
+                      className={`${styles.optionLabel}${isSelected ?  styles.optionSelected : ""}`}
                     >
                       <input
                         type="radio"

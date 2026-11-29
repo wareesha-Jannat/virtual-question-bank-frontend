@@ -16,7 +16,7 @@
   gap: 0.55rem;
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--vqb-text-inverse) !important;
+  color: var(--vqb-text-inverse);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -64,9 +64,9 @@
   flex-wrap: wrap;
 }
 
-.footer a {
+.footerLinks a {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.42) !important;
+  color: rgba(255, 255, 255, 0.42);
   text-decoration: none;
   padding: 0.2rem 0.5rem;
   border-radius: var(--vqb-radius-sm);
@@ -74,8 +74,8 @@
               background-color var(--vqb-transition-fast);
 }
 
-.footer a:hover {
-  color: rgba(255, 255, 255, 0.8) !important;
+.footerLinks a:hover {
+  color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   background-color: rgba(255, 255, 255, 0.06);
 }

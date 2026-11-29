@@ -1,3 +1,4 @@
+import chartStyles from "@/app/css/ChartTheme.module.css";
 import { useState, useEffect } from "react";
 
 import { useRouter } from "next/navigation";
@@ -91,7 +92,7 @@ export const Analytics = () => {
               </p>
             </div>
           </div>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && currentSubjects && currentSubjects.length > 0 ? (
               <BarChartComponent data={currentSubjects} />
             ) : (
@@ -131,7 +132,7 @@ export const Analytics = () => {
               User Engagement
             </h2>
           </div>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && userEngagementData.length > 0 ? (
               <PieChartComponent data={userEngagementData} />
             ) : (
@@ -152,7 +153,7 @@ export const Analytics = () => {
               Performance Metrics
             </h2>
           </div>
-          <div className={styles.chartCanvas}>
+          <div className={`${styles.chartCanvas} ${chartStyles.chartContainer}`}>
             {!isError && performanceData.length > 0 ? (
               <BarChartComponent data={performanceData} />
             ) : (

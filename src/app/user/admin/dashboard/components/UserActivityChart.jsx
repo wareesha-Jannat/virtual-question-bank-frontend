@@ -36,11 +36,17 @@ const UserActivityChart = ({ data }) => {
             iconSize={20}
             wrapperStyle={{ lineHeight: "40px" }}
           />
-          <Line type="monotone" dataKey="examTaken" activeDot={{ r: 8 }} />
+          <Line
+            type="monotone"
+            dataKey="examTaken"
+            stroke="var(--vqb-primary)"
+            dot={{ fill: "var(--vqb-primary)", stroke: "var(--vqb-white)" }}
+            activeDot={{ r: 8 }}
+          />
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis dataKey="name" interval={"preserveStartEnd"} />
           <YAxis />
-          <Tooltip contentStyle={{ backgroundColor: "antiquewhite" }} />
+          <Tooltip />
         </LineChart>
       </ResponsiveContainer>
     </div>

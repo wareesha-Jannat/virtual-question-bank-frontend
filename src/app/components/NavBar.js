@@ -81,7 +81,7 @@ export const NavBar = () => {
 
         {/* ── Mobile Toggler ─────────────────────────────────── */}
         <button
-          className="navbar-toggler"
+          className={`navbar-toggler ${styles.navToggler}`}
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
@@ -89,7 +89,7 @@ export const NavBar = () => {
           aria-expanded="false"
           aria-label="Toggle navigation"
         >
-          <span className="navbar-toggler-icon"></span>
+          <span className={`navbar-toggler-icon ${styles.navTogglerIcon}`}></span>
         </button>
 
         {/* ── Nav Links ──────────────────────────────────────── */}
@@ -99,14 +99,14 @@ export const NavBar = () => {
         >
           <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-1">
             <li className="nav-item">
-              <Link className="nav-link" href="/" onClick={handleNavClick}>
+              <Link className={`nav-link ${styles.navLink}`} href="/" onClick={handleNavClick}>
                 Home
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link"
+                className={`nav-link ${styles.navLink}`}
                 href="/question"
                 onClick={handleNavClick}
               >
@@ -116,7 +116,7 @@ export const NavBar = () => {
 
             <li className="nav-item">
               <Link
-                className="nav-link"
+                className={`nav-link ${styles.navLink}`}
                 href="#Features"
                 onClick={handleNavClick}
               >
@@ -126,7 +126,7 @@ export const NavBar = () => {
 
             <li className="nav-item">
               <Link
-                className="nav-link"
+                className={`nav-link ${styles.navLink}`}
                 href="#Howitworks"
                 onClick={handleNavClick}
               >

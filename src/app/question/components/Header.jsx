@@ -16,8 +16,10 @@ export const Header = ({ toggleSidebar }) => {
 
   return (
     <>
-      <nav className={`${styles.header} navbar navbar-expand-lg navbar-dark fixed-top`}>
-        <div className="container-xxl d-flex align-items-center">
+      <nav
+        className={`${styles.header} navbar navbar-expand-lg navbar-dark fixed-top`}
+      >
+        <div className="container-xxl d-flex align-items-center flex-nowrap">
           {/* ── Sidebar Toggle ─────────────────────────────── */}
           <button
             className={styles.toggleBtn}
@@ -29,14 +31,11 @@ export const Header = ({ toggleSidebar }) => {
           </button>
 
           {/* ── Brand ──────────────────────────────────────── */}
-          <h1 className="navbar-brand mb-0 me-auto">
-            <i className="bi bi-journal-text" aria-hidden="true"></i>
-            Virtual Question Bank
-          </h1>
+          <h1 className="navbar-brand mb-0 me-auto">Virtual Question Bank</h1>
 
           {/* ── Mobile Toggler ─────────────────────────────── */}
           <button
-            className="navbar-toggler"
+            className={`navbar-toggler ${styles.navToggler}`}
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#qNavbarNav"
@@ -44,30 +43,33 @@ export const Header = ({ toggleSidebar }) => {
             aria-expanded="false"
             aria-label="Toggle navigation"
           >
-            <span className="navbar-toggler-icon"></span>
+            <span className={`navbar-toggler-icon ${styles.navTogglerIcon}`}></span>
           </button>
 
           {/* ── Nav Links ──────────────────────────────────── */}
-          <div className="collapse navbar-collapse" id="qNavbarNav">
+          <div className={`collapse navbar-collapse ${styles.collapsePanel}`} id="qNavbarNav">
             <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-1">
               {role === "unauthorized" || role === null ? (
                 <>
                   <li className="nav-item">
-                    <Link href="/" className="nav-link" prefetch={true}>
+                    <Link href="/" className={`nav-link ${styles.navLink}`} prefetch={true}>
                       <i className="bi bi-house-fill" aria-hidden="true"></i>
                       Home
                     </Link>
                   </li>
                   <li className="nav-item">
-                    <Link href="/account/Login" className="nav-link">
-                      <i className="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                    <Link href="/account/Login" className={`nav-link ${styles.navLink}`}>
+                      <i
+                        className="bi bi-box-arrow-in-right"
+                        aria-hidden="true"
+                      ></i>
                       Login
                     </Link>
                   </li>
                 </>
               ) : (
                 <li className="nav-item">
-                  <Link href={dashboardHref} className="nav-link">
+                  <Link href={dashboardHref} className={`nav-link ${styles.navLink}`}>
                     <i className="bi bi-grid-fill" aria-hidden="true"></i>
                     Dashboard
                   </Link>

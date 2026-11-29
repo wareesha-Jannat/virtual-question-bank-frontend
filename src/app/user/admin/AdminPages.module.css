@@ -575,29 +575,7 @@
   min-width: 0;
 }
 
-.chartCanvas :global(.recharts-cartesian-grid line) {
-  stroke: var(--vqb-divider);
-}
 
-.chartCanvas :global(.recharts-cartesian-axis-line),
-.chartCanvas :global(.recharts-cartesian-axis-tick-line) {
-  stroke: var(--vqb-border);
-}
-
-.chartCanvas :global(.recharts-cartesian-axis-tick-value),
-.chartCanvas :global(.recharts-legend-item-text) {
-  fill: var(--vqb-text-muted);
-  color: var(--vqb-text-muted);
-  font-family: var(--vqb-font-sans);
-  font-size: 0.75rem;
-}
-
-.chartCanvas :global(.recharts-tooltip-wrapper .recharts-default-tooltip) {
-  background-color: var(--vqb-surface-card) !important;
-  border: 1px solid var(--vqb-border) !important;
-  border-radius: var(--vqb-radius-sm);
-  box-shadow: var(--vqb-shadow-sm);
-}
 
 .emptyState {
   display: flex;

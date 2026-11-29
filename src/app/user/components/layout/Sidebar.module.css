@@ -71,26 +71,34 @@
   font-weight: 600;
 }
 
-.sidebar button {
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  width: 100%;
   padding: 0.65rem 0.75rem;
   color: var(--vqb-nav-link);
-  background: transparent !important;
+  background: transparent;
   border: 0;
   border-radius: var(--vqb-radius-sm);
   font-size: 0.85rem;
-  font-weight: 500 !important;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--vqb-transition-fast),
+              background-color var(--vqb-transition-fast);
 }
 
-.sidebar button:hover {
+.logoutBtn:hover {
   color: var(--vqb-nav-link-hover);
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
-.sidebar button i {
+.logoutBtn i {
+  flex: 0 0 auto;
   color: inherit;
 }
 
-.sidebar :global(:focus-visible) {
+.sidebar :focus-visible {
   outline-color: var(--vqb-primary-muted);
 }
 

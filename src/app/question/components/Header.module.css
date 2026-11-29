@@ -39,6 +39,7 @@
   font-size: 1.2rem;
 }
 
+
 /* ─── Brand ─────────────────────────────────────────────────── */
 .header h1 {
   font-size: 1.05rem;
@@ -60,7 +61,7 @@
 }
 
 /* ─── Nav links ─────────────────────────────────────────────── */
-.header a {
+.navLink {
   color: rgba(255, 255, 255, 0.82) !important;
   font-size: 0.875rem;
   font-weight: 500;
@@ -74,30 +75,58 @@
   text-decoration: none !important;
 }
 
-.header a:hover {
+.navLink:hover {
   color: #ffffff !important;
   background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* ─── Mobile toggler ────────────────────────────────────────── */
-.header .navbar-toggler {
-  border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+.navToggler {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.35rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: var(--vqb-radius-sm) !important;
-  padding: 0.3rem 0.5rem !important;
 }
 
-.header .navbar-toggler:focus {
+.navTogglerIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+  background-size: 1.1rem 1.1rem;
+}
+
+.navToggler:focus {
   box-shadow: none !important;
 }
 
 /* ─── Mobile collapse panel ─────────────────────────────────── */
-.header .navbar-collapse {
+.collapsePanel {
   background-color: var(--vqb-nav-bg);
 }
 
 @media (max-width: 991.98px) {
-  .header .navbar-collapse.show {
+  .collapsePanel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
     padding: 0.75rem 1rem 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--vqb-shadow-md);
+  }
+}
+
+@media (max-width: 380px) {
+  .header .toggleBtn {
+    width: 32px;
+    height: 32px;
+    margin-right: 0.4rem;
+  }
+
+  .header h1 {
+    gap: 0.3rem;
+    font-size: clamp(0.65rem, 3.5vw, 0.75rem);
+    letter-spacing: 0.01em;
   }
 }

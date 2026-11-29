@@ -25,7 +25,7 @@ const AdminLayoutWrapper = ({ children }) => {
   return (
     <>
       <Header toggleSidebar={toggleSidebar} />
-      <div className="custom-container">
+      <div>
         <div className="container-xxl">
           <Sidebar isOpen={isSidebarOpen} isDashboard={isDashboardPage} />
           <main

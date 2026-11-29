@@ -5,7 +5,7 @@
 /* ─── Modal backdrop ────────────────────────────────────────── */
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: 0; /*inset: 0 is a CSS shorthand property that sets all four positioning (top, left, right, bottom) offsets to 0: */
   background: rgba(7, 20, 43, 0.6);
   z-index: 1050;
   display: flex;
@@ -65,8 +65,9 @@
   justify-content: center;
   cursor: pointer;
   font-size: 0.9rem;
-  transition: background-color var(--vqb-transition-fast),
-              color var(--vqb-transition-fast);
+  transition:
+    background-color var(--vqb-transition-fast),
+    color var(--vqb-transition-fast);
   flex-shrink: 0;
 }
 
@@ -129,8 +130,9 @@
   color: var(--vqb-text-primary);
   background-color: var(--vqb-surface-card);
   outline: none;
-  transition: border-color var(--vqb-transition-fast),
-              box-shadow var(--vqb-transition-fast);
+  transition:
+    border-color var(--vqb-transition-fast),
+    box-shadow var(--vqb-transition-fast);
 }
 
 .numberInput:focus {
@@ -153,8 +155,9 @@
   background-position: calc(100% - 0.75rem) center;
   cursor: pointer;
   outline: none;
-  transition: border-color var(--vqb-transition-fast),
-              box-shadow var(--vqb-transition-fast);
+  transition:
+    border-color var(--vqb-transition-fast),
+    box-shadow var(--vqb-transition-fast);
 }
 
 .selectInput:focus {
@@ -178,9 +181,10 @@
   background: var(--vqb-surface-alt);
   color: var(--vqb-text-secondary);
   cursor: pointer;
-  transition: background-color var(--vqb-transition-fast),
-              border-color var(--vqb-transition-fast),
-              color var(--vqb-transition-fast);
+  transition:
+    background-color var(--vqb-transition-fast),
+    border-color var(--vqb-transition-fast),
+    color var(--vqb-transition-fast);
   user-select: none;
 }
 
@@ -200,9 +204,10 @@
   color: var(--vqb-text-inverse);
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--vqb-transition-fast),
-              border-color var(--vqb-transition-fast),
-              color var(--vqb-transition-fast);
+  transition:
+    background-color var(--vqb-transition-fast),
+    border-color var(--vqb-transition-fast),
+    color var(--vqb-transition-fast);
 }
 
 .topicPillActive:hover {
@@ -256,9 +261,10 @@
   cursor: pointer;
   letter-spacing: 0.02em;
   box-shadow: 0 3px 12px rgba(14, 159, 110, 0.35);
-  transition: background-color var(--vqb-transition-fast),
-              transform var(--vqb-transition-fast),
-              box-shadow var(--vqb-transition-fast);
+  transition:
+    background-color var(--vqb-transition-fast),
+    transform var(--vqb-transition-fast),
+    box-shadow var(--vqb-transition-fast);
 }
 
 .btnStartExam:hover {

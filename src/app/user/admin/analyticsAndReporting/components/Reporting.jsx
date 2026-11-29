@@ -1,3 +1,4 @@
+import chartStyles from "@/app/css/ChartTheme.module.css";
 import { useEffect, useState, useRef, useMemo } from "react";
 import Select from "react-select";
 import jsPDF from "jspdf";
@@ -285,7 +286,7 @@ export const Reporting = () => {
         </section>
 
         <div className={styles.chartGrid}>
-          <section className={styles.chartPanel} aria-labelledby="score-heading">
+          <section className={`${styles.chartPanel} ${chartStyles.chartContainer}`} aria-labelledby="score-heading">
             <div className={styles.panelHeader}>
               <h3 id="score-heading" className={styles.panelTitle}>
                 Exam Score Distribution
@@ -337,7 +338,7 @@ export const Reporting = () => {
           </section>
 
           <section
-            className={styles.chartPanel}
+            className={`${styles.chartPanel} ${chartStyles.chartContainer}`}
             aria-labelledby="question-analysis-heading"
           >
             <div className={styles.panelHeader}>
