@@ -157,3 +157,12 @@
     padding-top: 0.5rem;
   }
 }
+@media (max-width: 340px) {
+.brand {
+  
+  font-size: 1rem;
+  font-weight: 700;
+ 
+
+}
+}
